@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kalika Cloth Center</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #F5EBDD;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: #63452F;
+}
+
+header {
+  background: #63452F;
+  color: white;
+  padding: 25px 10px;
+}
+
+header h1 {
+  letter-spacing: 4px;
+  font-size: 32px;
+}
+
+header h2 {
+  color: white;
+}
+
+.welcome {
+  padding: 20px 10px;
+}
+
+.search {
+  width: 90%;
+  max-width: 450px;
+  padding: 14px;
+  border: 1px solid #9B8067;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.products {
+  padding: 15px;
+}
+
+.card {
+  background: white;
+  max-width: 340px;
+  margin: 20px auto;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px #CBBBA8;
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #E4D2BD;
+}
+
+.price {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+button {
+  background: #63452F;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  margin: 5px;
+}
+
+a {
+  text-decoration: none;
+}
+
+.admin {
+  background: #EADCCB;
+  padding: 20px;
+  margin: 20px 10px;
+  border-radius: 12px;
+}
+
+.admin input {
+  width: 95%;
+  max-width: 400px;
+  padding: 12px;
+  margin: 7px;
+  border: 1px solid #9B8067;
+  border-radius: 6px;
+}
+
+footer {
+  background: #63452F;
+  color: white;
+  padding: 25px;
+  margin-top: 25px;
+}
+
+footer h3 {
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>KALIKA</h1>
+  <h2>CLOTH CENTER</h2>
+  <p>Elegance in Every Thread</p>
+</header>
+
+<div class="welcome">
+  <h2>Welcome to Our Store</h2>
+  <p>Discover Beautiful Sarees</p>
+  <p>Traditional Beauty, Modern Elegance</p>
+</div>
+
+<h2>Find Your Favourite Saree</h2>
+
+<input
+  class="search"
+  type="text"
+  id="search"
+  placeholder="Search saree name..."
+  oninput="showProducts()"
+>
+
+<div class="products">
+  <h2>Our Saree Collection</h2>
+  <div id="productList"></div>
+</div>
+
+<h2>Add New Saree</h2>
+
+<div class="admin">
+  <h3>Product Details</h3>
+
+  <input id="sareeName"
+  type="text" placeholder="Saree Name">
+
+  <input id="sareePrice"
+  type="number" placeholder="Saree Price">
+
+  <input id="sareeImage"
+  type="url" placeholder="Saree Photo URL">
+
+  <button onclick="addSaree()">Add Saree</button>
+</div>
+
+<footer>
+  <h3>KALIKA CLOTH CENTER</h3>
+  <p>Thank you for visiting!</p>
+  <p>WhatsApp: 919967396391</p>
+  <p>For Orders & Enquiries</p>
+</footer>
+
+<script>
+
+let sarees = [
+  {name:"Banarasi Silk Saree",price:1499,image:""},
+  {name:"Designer Saree",price:999,image:""},
+  {name:"Party Wear Saree",price:1299,image:""}
+];
+
+function showProducts() {
+
+  let search = document.getElementById("search").value.toLowerCase();
+  let list = document.getElementById("productList");
+
+  list.innerHTML = "";
+
+  let found = 0;
+
+  sarees.forEach(function(saree) {
+
+    if (!saree.name.toLowerCase().includes(search)) return;
+
+    found++;
+
+    let card = document.createElement("div");
+    card.className = "card";
+
+    let img = document.createElement("img");
+    img.alt = saree.name;
+    img.src = saree.image ||
+      "data:image/svg+xml," +
+      encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="220"><rect width="100%" height="100%" fill="#E4D2BD"/><text x="50%" y="50%" text-anchor="middle" fill="#63452F" font-size="20">Saree Photo</text></svg>');
+
+    let name = document.createElement("h3");
+    name.textContent = saree.name;
+
+    let price = document.createElement("p");
+    price.className = "price";
+    price.textContent = "₹" + saree.price;
+
+    let link = document.createElement("a");
+    link.href = "https://wa.me/919967396391?text=" +
+      encodeURIComponent("Hello, I want to order " + saree.name);
+    link.target = "_blank";
+
+    let btn = document.createElement("button");
+    btn.textContent = "Order on WhatsApp";
+
+    link.appendChild(btn);
+
+    card.appendChild(img);
+    card.appendChild(name);
+    card.appendChild(price);
+    card.appendChild(link);
+
+    list.appendChild(card);
+  });
+
+  if (found === 0) {
+    list.textContent = "No saree found!";
+  }
+}
+
+function addSaree() {
+
+  let name = document.getElementById("sareeName").value;
+  let price = document.getElementById("sareePrice").value;
+  let image = document.getElementById("sareeImage").value;
+
+  if (!name.trim() || !price || Number(price) <= 0) {
+    alert("Enter saree name and valid price!");
+    return;
+  }
+
+  sarees.push({
+    name:name,
+    price:Number(price),
+    image:image
+  });
+
+  document.getElementById("sareeName").value = "";
+  document.getElementById("sareePrice").value = "";
+  document.getElementById("sareeImage").value = "";
+
+  showProducts();
+
+  alert("Saree Added Successfully!");
+}
+
+showProducts();
+
+</script>
+
+</body>
+</html>
