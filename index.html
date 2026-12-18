@@ -169,7 +169,7 @@ footer h3 {
 
 <script>
 
-let sarees = [
+let sarees = JSON.parse(localStorage.getItem("kalikaSarees")) || [
   {name:"Banarasi Silk Saree",price:1499,image:""},
   {name:"Designer Saree",price:999,image:""},
   {name:"Party Wear Saree",price:1299,image:""}
@@ -249,6 +249,8 @@ function addSaree() {
   document.getElementById("sareeName").value = "";
   document.getElementById("sareePrice").value = "";
   document.getElementById("sareeImage").value = "";
+  localStorage.setItem("kalikaSarees", JSON.stringify(sarees));
+
 
   showProducts();
 
